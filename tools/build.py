@@ -40,6 +40,7 @@ def art(path, x, y, w, h, theme):
     if theme == 'dark':  # ground shadows would become part of the paper cut-out
         inner = re.sub(r'<path[^>]*opacity="\.(?:15|17|18|22)"[^>]*/>', '', inner)
         inner = inner.replace('<path class="f" d="M194 423q75-7 216 0m-338 3 84-3m213 5 33-1"/>', '')
+        inner = inner.replace('M94 304q-17 41-3 53m5-50q-1 34 14 41', '')  # loose strings blur into a smudge
     cut = ' filter="url(#cut)"' if theme == 'dark' else ''
     return f'<g{cut}><svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{box}">{inner}</svg></g>'
 
