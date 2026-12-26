@@ -32,7 +32,7 @@ class Face:
         return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 ROMAN, MEDIUM, BOLD, ITALIC = Face('normal', 400), Face('normal', 500), Face('normal', 550), Face('italic', 400)
 
-STICKER = '''<filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="fat"/><feGaussianBlur in="fat" stdDeviation=".5" result="soft"/><feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="6" intercept="-2.4"/></feComponentTransfer><feFlood flood-color="#faf6eb"/><feComposite in2="edge" operator="in" result="paper"/><feMerge><feMergeNode in="paper"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'''
+STICKER = '''<filter id="cut" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="176"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="fat"/><feGaussianBlur in="fat" stdDeviation=".5" result="soft"/><feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="6" intercept="-2.4"/></feComponentTransfer><feFlood flood-color="#faf6eb"/><feComposite in2="edge" operator="in" result="paper"/><feMerge><feMergeNode in="paper"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'''
 
 def art(path, x, y, w, h, theme):
     s = (SITE / path).read_text(); box = re.search(r'viewBox="([^"]+)"', s)[1]
@@ -64,7 +64,7 @@ for theme, c in THEMES.items():
     kav = (SITE / 'public/kav.svg').read_text(); kav = kav[kav.index('</style>') + 8:kav.rindex('</svg>')]
     kav = re.sub(r'<g class="p">.*?</g>', '', kav, flags=re.S)  # bristle gaps are paper-coloured; no paper here
     save('hero', theme, WIDTH, 176,
-        art('public/traveller.svg', -10, 0, 176, 176, theme)
+        art('public/traveller.svg', 5, 4, 166, 166, theme)
         + f'<svg x="178" y="18" width="92" height="51" viewBox="20 10 348 192" fill="{ink}">{kav}</svg>'
         + MEDIUM.text('Kavindu Walisinghe', 178, 99, 24, ink, -.02)
         + ROMAN.text('Software engineer based in the UK.', 178, 127, 17.5, ink)
